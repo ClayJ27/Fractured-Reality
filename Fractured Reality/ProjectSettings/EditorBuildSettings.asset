@@ -8,6 +8,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/TitleScreen.unity
+    guid: 122a809e0c1595d438e06c08df9d7a38
+  - enabled: 1
+    path: Assets/Scenes/ClayTestScene.unity
+    guid: a5e20d97099af424790fb366b1d58961
+  - enabled: 1
+    path: Assets/Scenes/CreditsScreen.unity
+    guid: 781ffda10b7fb7e448438df22a84e731
+  - enabled: 1
+    path: Assets/Scenes/SettingsScreen.unity
+    guid: cd216d23e2113b64c863cb811caa80b3
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 7376e24e2d7e1e049ab316819b01fd58, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
