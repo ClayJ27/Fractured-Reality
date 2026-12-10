@@ -16,14 +16,14 @@ public class player_movement : MonoBehaviour
     //public Animator animations;
     public InputActionReference move;
     //public InputActionReference restart;
-    //public InputActionReference pause;
+    public InputActionReference pause;
     //public InputActionReference menu;
     //public InputActionReference close; //Closing the pause menu
     private Vector2 _moveDirection;
-    //public GameObject pauseMenu;
+    public GameObject pauseMenu;
     //public GameObject settingsMenu;
     //public GameObject buttonDisplay;
-    //bool paused;
+    bool paused;
     //bool menuOpen;
 
 
@@ -34,25 +34,25 @@ public class player_movement : MonoBehaviour
 
     void Start()
     {
-        //paused = false; //starts the game unpaused
+        paused = false; //starts the game unpaused
         //menuOpen = false; //starts the game with the settings menu closed
     }
 
     // Update is called once per frame
     void Update()
     {
-        //if (paused == true)
-        //{
-        //pauseMenu.SetActive(true);
+        if (paused == true)
+        {
+        pauseMenu.SetActive(true);
         //buttonDisplay.SetActive(false);
-        //Time.timeScale = 0;
-        //}
-        //else
-        //{
-        //pauseMenu.SetActive(false);
+        Time.timeScale = 0;
+        }
+        else
+        {
+        pauseMenu.SetActive(false);
         //buttonDisplay.SetActive(true);
-        //Time.timeScale = 1;
-        //}
+        Time.timeScale = 1;
+        }
         //if (menuOpen == true)
         //{
         //settingsMenu.SetActive(true);
@@ -97,6 +97,25 @@ public class player_movement : MonoBehaviour
         //Help with code for setting animations comes from https://www.youtube.com/watch?v=AdQz2wStdLY&t=1s
         rb.linearVelocity = new Vector2(_moveDirection.x * horizontalSpeed, _moveDirection.y * verticalSpeed);
 
+    }
+
+
+    void OnApplicationPause(bool pauseStatus)
+    {
+        paused = true;
+    }
+
+    void OnApplicationFocus(bool hasFocus)
+    {
+
+        if (hasFocus)
+        {
+            paused = false;
+        }
+        else
+        {
+            paused = true;
+        }
     }
 
 }
