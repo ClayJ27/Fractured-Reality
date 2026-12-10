@@ -57,10 +57,13 @@ public class XPPickup : MonoBehaviour
     {
         if (TotalXP >= XPToLevelUP)
         {
+            Debug.Log("Level Up!");
             Level++;
             TotalXP = TotalXP - XPToLevelUP;
             XPToLevelUP = Mathf.CeilToInt(Level + 3) * Mathf.CeilToInt(Level + 3); 
-            XPLevelHUDScript.UpdateXP(); 
+            XPLevelHUDScript.UpdateXP();
+            LevelHUD.SetActive(false);
+            LevelUpUI.SetActive(true);
             // UpgradeManager.LevelUp(); This is to be added
         }
     }

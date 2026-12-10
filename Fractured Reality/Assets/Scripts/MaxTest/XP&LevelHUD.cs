@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,5 +37,10 @@ public class XPLevelHUD : MonoBehaviour
         XPLevel = XPPickup.Level; 
         XPBarFillAmount = (float)TotalXP / XPToLevelUp; 
         LevelText.text = "Level: " + XPLevel.ToString();
+    }
+
+    internal static void SetActive(bool v)
+    {
+        throw new NotImplementedException();
     }
 }
